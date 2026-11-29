@@ -12,7 +12,7 @@ npm run preview
 
 Open **http://127.0.0.1:8000/**. Alternatively, use `python3 -m http.server 8000`. Serve the files over HTTP because ES modules and the original-prompt viewer fetch local files. No npm install is needed to run the website.
 
-English is the default. EN/DA preserves calculator inputs, selected components and mission state. `?lang=en` and `?lang=da` override the saved language. Bibliographic titles, the original prompt and the top AI disclosure remain in their original language. Explanatory reference metadata and interface controls are translated.
+English is the default. EN/DA preserves calculator inputs, selected components and mission state. `?lang=en` and `?lang=da` override the saved language. The original prompt and the top AI disclosure remain in their original language. The reference note and interface controls are translated.
 
 ## Implemented experience
 
@@ -20,11 +20,11 @@ English is the default. EN/DA preserves calculator inputs, selected components a
 - A labelled AI-authored SVG depicts the proposed payload, two narrow LiDAR paths, event sensing, RGB/thermal input, Loihi 2, on-demand GPU and the logical avoidance path into the conventional flight controller. Coverage and placement are schematic.
 - The distance laboratory renders the poster equation with local KaTeX, pairs sliders and numerical inputs, displays intermediate terms, plots switching distance versus speed, and validates physical inputs and target-clearance ordering.
 - The original four-state, 24-second mission remains playable, pausable and seekable. Scripted timing is separate from the energy budget. The safety-fallback phase holds position.
-- Six structured hardware records distinguish exact variants, chips, modules and development kits. They include sourced specifications, verified imagery where available, mass/power information, limitations and source links. Missing information is explicit.
+- Six structured hardware records distinguish exact variants, chips, modules and development kits. They include sourced specifications, verified imagery where available, mass/power information and limitations. Missing information is explicit.
 - The energy calculator now defaults to the poster's **two LiDARs**. It preserves editable sleep power, battery, reserve, speed and one/two-LiDAR alternatives, with their assumptions identified. Visible scenario notes distinguish ground speed from obstacle approach speed; these examples stay independent and show both unit conversions.
 - The three-factor learning example retains the poster's reward values. A separate qualitative gain-synapse illustration compares closest approach with target clearance. Missing gain rules and clipping bounds are not invented.
 - The cost worksheet separates neuromorphic platform, sensors, GPU, controller, drone and integration costs. Unknown prices remain blank. It labels partial budgets “Subtotal for entered items” even when values are manually estimated. A mobile subtotal stays visible while scrolling through the inputs. Four integration categories and the currency/export breakdown use disclosures. It reports an incomplete subtotal until all lines are priced, converts to DKK using a dated ECB snapshot, and exports the scenario as JSON.
-- A searchable source ledger retains all 14 poster references, adds the poster and seven further sources, and provides verified DOI identifiers. A review register exposes scientific gaps and discrepancies. Source and review details start collapsed; citations and direct source URLs automatically reveal the source ledger and clear its filter. Training-method and gain-example details also fold away to keep the initial reading flow compact.
+- The References section states “Same references as the poster.” Inline citations and separate source links are omitted throughout the page. Training-method and gain-example details fold away to keep the initial reading flow compact.
 
 ## Scientific models and assumptions
 
@@ -109,7 +109,7 @@ Direct retrieval of canonical Intel and Mouser downloads was blocked. Intel's of
 | `data/poster-transcript.txt` | Full transcript of the supplied poster |
 | `modules/*-model.mjs` | Pure calculations separated from browser rendering |
 | `modules/*-view.mjs` | Calculators and learning interactions |
-| `modules/research.mjs` | Source ledger, product panels and prompt viewer |
+| `modules/research.mjs` | Reference note, product panels and prompt viewer |
 | `Script.js`, `model-switch.mjs`, `mission-timeline.mjs` | Preserved energy and mission functionality |
 | `i18n.mjs` | English and Danish translations with updated-poster corrections |
 | `style.css`, `research.css` | Layout foundations and new visual system |
@@ -132,6 +132,6 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser suite checks prompt-file fidelity and keyboard behaviour, distance/cost calculations and validation, JSON export, hardware panels, both learning populations, original mission controls, citations, both languages, responsive controls at 320/390/768/1440 px, internal anchors and JavaScript errors. It also runs an automated WCAG A/AA axe scan. Automated checks supplement scientific and visual review; they do not establish flight safety or full accessibility conformance.
+The browser suite checks prompt-file fidelity and keyboard behaviour, distance/cost calculations and validation, JSON export, hardware panels, both learning populations, original mission controls, the reference note and absence of inline citations, both languages, responsive controls at 320/390/768/1440 px, internal anchors and JavaScript errors. It also runs an automated WCAG A/AA axe scan. Automated checks supplement scientific and visual review; they do not establish flight safety or full accessibility conformance.
 
 Changes are local to this repository. These scripts do not deploy or push Git commits.

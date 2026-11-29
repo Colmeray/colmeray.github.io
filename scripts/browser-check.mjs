@@ -93,21 +93,19 @@ try {
   assert.equal(await page.locator('.mission-explorer').getAttribute('data-scenario'),'uncertain');
   check('hardware panels, both learning populations and original mission');
 
-  assert.equal(await page.locator('#reference-details').evaluate(el=>el.open),false);
-  await page.locator('#reference-details > summary').click();
-  await fill('#reference-search','0011242');assert.equal(await page.locator('.reference-entry').count(),1);
-  await page.locator('#reference-details > summary').click();
-  await page.locator('a[href="#ref-poster"]').first().click();
-  assert.equal(await page.locator('#reference-details').evaluate(el=>el.open),true);
-  assert.equal(await page.locator('.reference-entry').count(),22);
-  assert.equal(await page.locator('#ref-poster').isVisible(),true);
+  assert.equal((await txt('#references')).trim(),'ReferencesSame references as the poster.');
+  assert.equal(await page.locator('#references details, #references input').count(),0);
+  assert.equal(await page.locator('a[href^="#ref-"], .citations, .source-link, .product-sources').count(),0);
+  await page.locator('#main-nav a[href="#references"]').click();
+  assert.equal(new URL(page.url()).hash,'#references');
   await fill('#distance-speed','5');await page.locator('[data-language="da"]').click();
   assert.equal(await page.locator('html').getAttribute('lang'),'da');assert.equal(await txt('#switch-result'),'8,25');
   assert.equal(await page.locator('#distance-speed').inputValue(),'5');
-  assert.match(await txt('#ref-poster .reference-status'),/Ingen SpikeNav-flyveresultater/);
+  assert.equal((await txt('#references')).trim(),'KilderSamme referencer som posteren.');
+  assert.equal(await page.locator('a[href^="#ref-"], .citations, .source-link, .product-sources').count(),0);
   assert.equal(await page.locator('[data-component="event"]').getAttribute('aria-pressed'),'true');
   await page.locator('[data-language="en"]').click();
-  check('searchable citations and preserved state across English/Danish');
+  check('simplified references, no inline citations and preserved state across English/Danish');
 
   const a11y=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze();
   assert.deepEqual(a11y.violations.map(v=>({id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)})),[]);
@@ -138,14 +136,13 @@ try {
       await page.locator('.menu-toggle').click();assert.equal(await page.locator('#main-nav').isVisible(),true);await page.locator('#main-nav a[href="#distance"]').click();assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'false');}
   }
   check('sticky editable budget and responsive navigation in both languages');
-  await page.goto(`${base}/?lang=da#ref-21`,{waitUntil:'networkidle'});
-  assert.equal(await page.locator('#reference-details').evaluate(el=>el.open),true);
-  assert.equal(await page.locator('#ref-21').isVisible(),true);
-  check('direct source links reveal the collapsed source ledger');
+  await page.goto(`${base}/?lang=da#references`,{waitUntil:'networkidle'});
+  assert.equal((await txt('#references')).trim(),'KilderSamme referencer som posteren.');
+  check('direct link to the simplified references section');
   assert.deepEqual(errors,[]);
   const broken=await page.evaluate(()=>[...document.querySelectorAll('a[href^="#"]')].filter(a=>a.hash.length>1 && !document.getElementById(decodeURIComponent(a.hash.slice(1)))).map(a=>a.hash));
   assert.deepEqual(broken,[]);
-  check('no browser errors or broken internal citations');
+  check('no browser errors or broken internal links');
 } finally {
   await context.close();await browser.close();
 }
